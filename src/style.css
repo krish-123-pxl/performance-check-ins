@@ -37,3 +37,4 @@ button:hover { background: #174639; }
 .review textarea { resize: vertical; }
 .review button { margin: 0; }
 .review [role="status"]:not(:empty) { margin-top: .75rem; }
+.review fieldset { min-width: 0; padding: 0; margin: 0; border: 0; }

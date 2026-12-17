@@ -1,14 +1,17 @@
 import React, { useState } from 'react'
+import { saveReview } from './saveReview'
 
 const dimensions = ['Output Quality', 'Attendance', 'Teamwork']
 
-export default function ReviewForm({ employees, reviews, onSubmit }) {
+export default function ReviewForm({ employees }) {
+  const [saving, setSaving] = useState(false)
   const [message, setMessage] = useState('')
   const today = new Date()
   const month = today.getFullYear() + '-' + String(today.getMonth() + 1).padStart(2, '0')
 
-  function submit(event) {
+  async function submit(event) {
     event.preventDefault()
+    if (saving) return
     const form = event.currentTarget
     const data = new FormData(form)
     const employee = employees.find(person => person.id === data.get('employee'))
@@ -19,19 +22,27 @@ export default function ReviewForm({ employees, reviews, onSubmit }) {
       setMessage('Enter a written comment.')
       return
     }
-    if (reviews.some(review => review.employeeId === employee.id && review.month === reviewMonth)) {
-      setMessage('This employee already has a review for that month.')
-      return
+    setSaving(true)
+    setMessage('')
+    try {
+      await saveReview({
+        employee_id: employee.id, review_month: reviewMonth + '-01',
+        output_quality: Number(data.get('Output Quality')),
+        attendance: Number(data.get('Attendance')), teamwork: Number(data.get('Teamwork')), comment,
+      })
+      form.reset()
+      setMessage('Review submitted for ' + employee.name + ' (' + reviewMonth + ').')
+    } catch (error) {
+      setMessage(error instanceof TypeError ? 'Could not reach the review database. Please try again.' : error.message)
+    } finally {
+      setSaving(false)
     }
-    const scores = Object.fromEntries(dimensions.map(name => [name, Number(data.get(name))]))
-    onSubmit({ employeeId: employee.id, month: reviewMonth, scores, comment, timestamp: new Date().toISOString() })
-    form.reset()
-    setMessage('Review submitted for ' + employee.name + ' (' + reviewMonth + ').')
   }
 
   return (
     <form className="review" onSubmit={submit} onChange={() => setMessage('')}>
       <h3>Monthly review</h3>
+      <fieldset disabled={saving}>
       <label>Employee
         <select name="employee" defaultValue="" required>
           <option value="" disabled>Select an employee</option>
@@ -48,7 +59,8 @@ export default function ReviewForm({ employees, reviews, onSubmit }) {
         </label>
       ))}
       <label>Written comment<textarea name="comment" rows="3" required /></label>
-      <button type="submit">Submit review</button>
+      <button type="submit">{saving ? 'Saving…' : 'Submit review'}</button>
+      </fieldset>
       <div role="status">{message}</div>
     </form>
   )

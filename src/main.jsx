@@ -14,7 +14,6 @@ const accounts = [
 
 function App() {
   const [user, setUser] = useState(null)
-  const [reviews, setReviews] = useState([])
 
   function signIn(event) {
     event.preventDefault()
@@ -31,8 +30,7 @@ function App() {
           <p>Signed in as {user.name}</p>
           <button onClick={() => setUser(null)}>Sign out</button>
           {user.role === 'Manager' && (
-            <ReviewForm employees={accounts.filter(account => account.role === 'Employee')}
-              reviews={reviews} onSubmit={review => setReviews(previous => [...previous, review])} />
+            <ReviewForm employees={accounts.filter(account => account.role === 'Employee')} />
           )}
         </section>
       ) : (
