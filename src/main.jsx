@@ -1,14 +1,20 @@
 import React, { useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import './style.css'
+import ReviewForm from './ReviewForm'
 
 const accounts = [
   { id: 'manager', name: 'Maya Shah', role: 'Manager' },
-  { id: 'employee', name: 'Alex Chen', role: 'Employee' },
+  ...['Alex Chen', 'Asha Rao', 'Ben Lee', 'Cara Wells', 'Dev Patel',
+    'Ella Park', 'Finn Stone', 'Gia Roy', 'Hana Kim', 'Ira Shah',
+    'Jia Lin', 'Kai Wong', 'Lena Cole', 'Mira Das', 'Noah Reed',
+    'Omar Ali', 'Priya Sen', 'Ravi Kumar', 'Sara Bell', 'Theo Hart',
+  ].map((name, index) => ({ id: index === 0 ? 'employee' : 'employee-' + (index + 1), name, role: 'Employee' })),
 ]
 
 function App() {
   const [user, setUser] = useState(null)
+  const [reviews, setReviews] = useState([])
 
   function signIn(event) {
     event.preventDefault()
@@ -24,6 +30,10 @@ function App() {
           <h2>{user.role} dashboard</h2>
           <p>Signed in as {user.name}</p>
           <button onClick={() => setUser(null)}>Sign out</button>
+          {user.role === 'Manager' && (
+            <ReviewForm employees={accounts.filter(account => account.role === 'Employee')}
+              reviews={reviews} onSubmit={review => setReviews(previous => [...previous, review])} />
+          )}
         </section>
       ) : (
         <form onSubmit={signIn}>

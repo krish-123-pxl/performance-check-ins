@@ -29,3 +29,11 @@ button { padding: .5rem 1.25rem; border: 0; background: #215c4e; color: white; c
 form button { margin-top: 1rem; }
 button:hover { background: #174639; }
 :focus-visible { outline: 3px solid #236ca1; outline-offset: 3px; }
+
+.review { margin-top: 1.5rem; padding: 0; border: 0; border-top: 1px solid #cfdad6; border-radius: 0; }
+.review label { margin-bottom: .85rem; }
+.review select, .review input, .review textarea { display: block; width: 100%; margin-top: .25rem; font: inherit; font-weight: 400; }
+.review input, .review textarea { padding: .5rem; border: 1px solid #788c86; border-radius: .35rem; color: inherit; }
+.review textarea { resize: vertical; }
+.review button { margin: 0; }
+.review [role="status"]:not(:empty) { margin-top: .75rem; }
