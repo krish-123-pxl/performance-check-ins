@@ -16,3 +16,19 @@ grant insert (employee_id, review_month, output_quality, attendance, teamwork, c
 -- Hardcoded demo accounts share the project's anonymous database role.
 create policy "Allow demo review submission" on public.reviews
   for insert to anon with check (true);
+
+-- The prototype uses selectable demo identities. Return one demo account per call.
+create function public.employee_timeline(employee text)
+returns table (review_month date, output_quality smallint, attendance smallint,
+               teamwork smallint, comment text)
+language sql stable security definer set search_path = ''
+as $$
+  select r.review_month, r.output_quality, r.attendance, r.teamwork, r.comment
+  from public.reviews r
+  where r.employee_id = employee
+  order by r.review_month desc
+$$;
+
+revoke all on function public.employee_timeline(text) from public, authenticated;
+grant execute on function public.employee_timeline(text) to anon;
+

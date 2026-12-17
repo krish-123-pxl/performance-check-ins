@@ -38,3 +38,8 @@ button:hover { background: #174639; }
 .review button { margin: 0; }
 .review [role="status"]:not(:empty) { margin-top: .75rem; }
 .review fieldset { min-width: 0; padding: 0; margin: 0; border: 0; }
+.timeline { padding: 0; list-style: none; }
+.timeline li { border-left: 3px solid #568979; padding-left: 1rem; margin: 1.25rem 0; }
+.timeline h4, .timeline dd { margin: 0; }
+.timeline dl { display: grid; grid-template-columns: 1fr auto; gap: .25rem; }
+.timeline p { white-space: pre-wrap; overflow-wrap: anywhere; margin-top: .35rem; }

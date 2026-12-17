@@ -2,6 +2,7 @@ import React, { useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import './style.css'
 import ReviewForm from './ReviewForm'
+import EmployeeTimeline from './EmployeeTimeline'
 
 const accounts = [
   { id: 'manager', name: 'Maya Shah', role: 'Manager' },
@@ -29,6 +30,7 @@ function App() {
           <h2>{user.role} dashboard</h2>
           <p>Signed in as {user.name}</p>
           <button onClick={() => setUser(null)}>Sign out</button>
+          {user.role === 'Employee' && <EmployeeTimeline employee={user.id} />}
           {user.role === 'Manager' && (
             <ReviewForm employees={accounts.filter(account => account.role === 'Employee')} />
           )}
